@@ -1,0 +1,30 @@
+]633;E;{     echo "=============================================="\x3b     echo "System Health Check - $TIMESTAMP"\x3b     echo "=============================================="\x3b       echo -e "\\nÌµí Date & Time:"\x3b     date\x3b       echo -e "\\nÌ¥Å Last Reboot Time:"\x3b     who -b 2>/dev/null || echo "Not available"\x3b       echo -e "\\nÌ≥ä CPU Load:"\x3b     cat /proc/loadavg 2>/dev/null || echo "Load info not available"\x3b       echo -e "\\nÌ≤æ Memory Usage:"\x3b     grep -E 'Mem|Swap' /proc/meminfo 2>/dev/null || echo "Memory info not available"\x3b       echo -e "\\nÌ∑ÉÔ∏è Disk Usage:"\x3b     df -h\x3b       echo -e "\\nÌ¥• Top Memory-Consuming Processes:"\x3b     ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem 2>/dev/null | head -n 6 || ps -e\x3b       echo -e "\\nÌ¥ç Service Status:"\x3b     for service in "${SERVICES[@]}"\x3b do         if ps aux | grep -i "[${service:0:1}]${service:1}" > /dev/null\x3b then             echo "$service is running"\x3b         else             echo "$service is NOT running"\x3b         fi\x3b     done\x3b       echo -e "\\n==============================================\\n"\x3b   } >> "$LOG_FILE";9a265a62-dd2d-44f2-aa61-e0b39549ffea]633;C==============================================
+System Health Check - 2025-08-05 18:58:52
+==============================================
+
+Ìµí Date & Time:
+Tue, Aug  5, 2025  6:58:54 PM
+
+Ì¥Å Last Reboot Time:
+
+Ì≥ä CPU Load:
+2.76 2.76 2.76 1/7
+
+Ì≤æ Memory Usage:
+MemTotal:        8218680 kB
+MemFree:         1142544 kB
+SwapTotal:       8912896 kB
+SwapFree:        7943996 kB
+
+Ì∑ÉÔ∏è Disk Usage:
+Filesystem            Size  Used Avail Use% Mounted on
+C:/Program Files/Git  238G   94G  144G  40% /
+
+Ì¥• Top Memory-Consuming Processes:
+
+Ì¥ç Service Status:
+sshd.exe is NOT running
+nginx.exe is NOT running
+
+==============================================
+
